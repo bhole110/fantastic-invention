@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init','2174879966599177');
+fbq('track','PageView');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Join Official Channel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:linear-gradient(135deg,#0f0f17,#1b1b2a,#12121d);
+color:#fff;
+}
+
+.container{
+width:92%;
+max-width:380px;
+padding:30px 24px;
+border-radius:22px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,0.08);
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+
+.brand-title{
+font-size:24px;
+font-weight:800;
+margin-bottom:18px;
+background:linear-gradient(90deg,#ff416c,#ff4b2b);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo-container{
+width:110px;
+height:110px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+box-shadow:0 0 25px rgba(255,65,108,.6);
+}
+
+.logo-container img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.bold-profit{
+margin-top:15px;
+font-weight:700;
+color:#ffcc33;
+}
+
+.timer{
+font-size:26px;
+font-weight:800;
+margin:10px 0;
+color:#ff416c;
+}
+
+.live-box{
+font-size:14px;
+margin-bottom:15px;
+}
+
+.cta-btn{
+width:100%;
+padding:16px 0;
+margin-top:10px;
+border:none;
+border-radius:14px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+background:linear-gradient(90deg,#ff416c,#ff4b2b);
+color:#fff;
+box-shadow:0 6px 25px rgba(255,65,108,.7);
+animation:pulse 2s infinite;
+}
+
+.cta-btn:active{
+transform:scale(.95);
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(255,65,108,.7)}
+70%{box-shadow:0 0 0 15px rgba(255,65,108,0)}
+100%{box-shadow:0 0 0 0 rgba(255,65,108,0)}
+}
+
+/* join popup */
+
+.join-popup{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#111;
+padding:10px 14px;
+border-radius:10px;
+font-size:13px;
+box-shadow:0 10px 30px rgba(0,0,0,.6);
+opacity:0;
+transition:.4s;
+}
+
+</style>
+
+<script>
+
+let time=30;
+let clickLocked=false;
+let liveUsers=210;
+
+function timer(){
+const el=document.getElementById("timer");
+
+setInterval(()=>{
+time--;
+
+if(time<=0) time=30;
+
+el.innerText="00:"+ (time<10?"0"+time:time);
+
+},1000);
+}
+
+function liveCounter(){
+
+const el=document.getElementById("live");
+
+setInterval(()=>{
+liveUsers+=Math.floor(Math.random()*2)+1;
+el.innerText=liveUsers;
+},3000);
+
+}
+
+function joinPopup(){
+
+const names=["Rohit","Aman","Rahul","Vikas","Neha","Sonia","Karan","Aditya"];
+
+const popup=document.getElementById("popup");
+
+setInterval(()=>{
+
+const name=names[Math.floor(Math.random()*names.length)];
+
+popup.innerText=name+" just joined the Telegram";
+
+popup.style.opacity=1;
+
+setTimeout(()=>{
+popup.style.opacity=0;
+},3000);
+
+},6000);
+
+}
+
+function goTelegram(e){
+
+if(clickLocked) return;
+if(!e.isTrusted) return;
+
+clickLocked=true;
+
+const btn=e.currentTarget;
+
+btn.innerHTML="OPENING...";
+
+setTimeout(()=>{
+
+window.location.href="https://t.me/+3gtgMvCvgqRjNWE1";
+
+},300);
+
+}
+
+window.onload=function(){
+timer();
+liveCounter();
+joinPopup();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="brand-title">SHAHIL ARMY</h1>
+
+<div class="logo-container">
+<img src="https://d1yei2z3i6k35z.cloudfront.net/7532360/69aa07cb78c18_photo_2026-03-06_04-15-49.jpg">
+</div>
+
+<p class="bold-profit">⚡️ LIMITED FREE GIFTCODE</p>
+
+<div class="timer" id="timer">00:30</div>
+
+<div class="live-box">
+🔥 <span id="live">210</span> users currently joining
+</div>
+
+<button class="cta-btn" onclick="goTelegram(event)">
+<i class="fab fa-telegram-plane"></i> JOIN NOW
+</button>
+
+<button class="cta-btn" onclick="goTelegram(event)">
+<i class="fab fa-telegram-plane"></i> VIP CHANNEL ACCESS
+</button>
+
+</div>
+
+<div class="join-popup" id="popup"></div>
+
+</body>
+</html>
