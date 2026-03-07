@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -12,13 +10,15 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-
-fbq('init','2174879966599177');
-fbq('track','PageView');
+fbq('init', '2174879966599177');
+fbq('track', 'PageView');
 </script>
-
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2174879966599177&ev=PageView&noscript=1"
+/></noscript>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
 <title>Join Official Channel</title>
 
@@ -26,32 +26,42 @@ fbq('track','PageView');
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+html,body{
+height:100%;
+overflow:hidden;
+background:linear-gradient(135deg,#0f0f17,#1c1c2b,#141421);
+}
 
 body{
 display:flex;
 justify-content:center;
 align-items:center;
-min-height:100vh;
-background:linear-gradient(135deg,#0f0f17,#1b1b2a,#12121d);
+min-height:100dvh;
 color:#fff;
 }
 
 .container{
 width:92%;
 max-width:380px;
-padding:30px 24px;
+padding:28px 22px;
 border-radius:22px;
 background:rgba(255,255,255,0.05);
 backdrop-filter:blur(18px);
 border:1px solid rgba(255,255,255,0.08);
 text-align:center;
-box-shadow:0 20px 60px rgba(0,0,0,.6);
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
 }
 
 .brand-title{
-font-size:24px;
+font-size:22px;
 font-weight:800;
 margin-bottom:18px;
 background:linear-gradient(90deg,#ff416c,#ff4b2b);
@@ -62,10 +72,10 @@ background:linear-gradient(90deg,#ff416c,#ff4b2b);
 .logo-container{
 width:110px;
 height:110px;
-margin:auto;
+margin:0 auto 15px;
 border-radius:50%;
 overflow:hidden;
-box-shadow:0 0 25px rgba(255,65,108,.6);
+border:3px solid rgba(255,255,255,0.1);
 }
 
 .logo-container img{
@@ -75,146 +85,150 @@ object-fit:cover;
 }
 
 .bold-profit{
-margin-top:15px;
+font-size:15px;
 font-weight:700;
-color:#ffcc33;
+color:#ff4b2b;
+margin-bottom:12px;
 }
 
-.timer{
-font-size:26px;
+.timer-box{
+margin:12px 0;
+font-size:24px;
 font-weight:800;
-margin:10px 0;
 color:#ff416c;
+letter-spacing:2px;
 }
 
 .live-box{
+margin-bottom:18px;
 font-size:14px;
-margin-bottom:15px;
+font-weight:600;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+opacity:.9;
+}
+
+.live-dot{
+width:8px;
+height:8px;
+background:#ff3b3b;
+border-radius:50%;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:1;}
+50%{opacity:.3;}
+100%{opacity:1;}
+}
+
+.counter-number{
+font-weight:700;
+color:#ffcc33;
+transition:opacity .3s ease;
 }
 
 .cta-btn{
 width:100%;
-padding:16px 0;
-margin-top:10px;
+padding:15px 0;
 border:none;
 border-radius:14px;
 font-size:16px;
 font-weight:700;
 cursor:pointer;
+margin-bottom:12px;
+transition:.2s ease;
+}
+
+.cta-btn.primary{
 background:linear-gradient(90deg,#ff416c,#ff4b2b);
 color:#fff;
-box-shadow:0 6px 25px rgba(255,65,108,.7);
-animation:pulse 2s infinite;
+}
+
+.cta-btn.secondary{
+background:linear-gradient(90deg,#ffb347,#ffcc33);
+color:#111;
 }
 
 .cta-btn:active{
-transform:scale(.95);
+transform:scale(0.96);
 }
 
-@keyframes pulse{
-0%{box-shadow:0 0 0 0 rgba(255,65,108,.7)}
-70%{box-shadow:0 0 0 15px rgba(255,65,108,0)}
-100%{box-shadow:0 0 0 0 rgba(255,65,108,0)}
-}
-
-/* join popup */
-
-.join-popup{
-position:fixed;
-bottom:20px;
-left:20px;
-background:#111;
-padding:10px 14px;
-border-radius:10px;
+.footer-text{
 font-size:13px;
-box-shadow:0 10px 30px rgba(0,0,0,.6);
-opacity:0;
-transition:.4s;
+opacity:.7;
+margin-top:10px;
 }
-
 </style>
 
 <script>
+let timeLeft = 30;
+let clickLocked = false;
+let liveCount;
 
-let time=30;
-let clickLocked=false;
-let liveUsers=210;
+function startTimer(){
+const timer = document.getElementById("countdown");
 
-function timer(){
-const el=document.getElementById("timer");
+const interval = setInterval(()=>{
+timeLeft--;
+timer.textContent = "00:" + (timeLeft < 10 ? "0"+timeLeft : timeLeft);
 
-setInterval(()=>{
-time--;
-
-if(time<=0) time=30;
-
-el.innerText="00:"+ (time<10?"0"+time:time);
-
+if(timeLeft <= 0){
+clearInterval(interval);
+timer.textContent = "ENDED";
+}
 },1000);
 }
 
-function liveCounter(){
-
-const el=document.getElementById("live");
-
-setInterval(()=>{
-liveUsers+=Math.floor(Math.random()*2)+1;
-el.innerText=liveUsers;
-},3000);
-
-}
-
-function joinPopup(){
-
-const names=["Rohit","Aman","Rahul","Vikas","Neha","Sonia","Karan","Aditya"];
-
-const popup=document.getElementById("popup");
+function startLiveCounter(){
+const counterEl = document.getElementById("liveNumber");
+liveCount = Math.floor(Math.random() * 140) + 180;
+counterEl.textContent = liveCount;
 
 setInterval(()=>{
+let increment = Math.floor(Math.random() * 2) + 1;
+liveCount += increment;
 
-const name=names[Math.floor(Math.random()*names.length)];
-
-popup.innerText=name+" just joined the Telegram";
-
-popup.style.opacity=1;
-
+counterEl.style.opacity = "0";
 setTimeout(()=>{
-popup.style.opacity=0;
-},3000);
+counterEl.textContent = liveCount;
+counterEl.style.opacity = "1";
+},200);
 
-},6000);
-
+}, Math.floor(Math.random() * 3000) + 3000);
 }
 
 function goTelegram(e){
-
 if(clickLocked) return;
 if(!e.isTrusted) return;
 
-clickLocked=true;
+clickLocked = true;
 
-const btn=e.currentTarget;
-
-btn.innerHTML="OPENING...";
+const btn = e.currentTarget;
+btn.innerHTML = '<i class="fas fa-check"></i> OPENING...';
+btn.style.opacity = "0.85";
 
 setTimeout(()=>{
+// Try app deep link first
+window.location.href = "https://t.me/+3gtgMvCvgqRjNWE1";
 
-window.location.href="https://t.me/+3gtgMvCvgqRjNWE1";
+// Fallback to browser link
+setTimeout(()=>{
+window.location.href = "https://t.me/+3gtgMvCvgqRjNWE1";
+},1500);
 
 },300);
-
 }
 
-window.onload=function(){
-timer();
-liveCounter();
-joinPopup();
-}
-
+window.onload = function(){
+startTimer();
+startLiveCounter();
+};
 </script>
 
 </head>
-
 <body>
 
 <div class="container">
@@ -225,25 +239,27 @@ joinPopup();
 <img src="https://d1yei2z3i6k35z.cloudfront.net/7532360/69aa07cb78c18_photo_2026-03-06_04-15-49.jpg">
 </div>
 
-<p class="bold-profit">⚡️ LIMITED FREE GIFTCODE</p>
+<p class="bold-profit">DAILY FREE GIFTCODE</p>
 
-<div class="timer" id="timer">00:30</div>
+<div class="timer-box" id="countdown">00:30</div>
 
 <div class="live-box">
-🔥 <span id="live">210</span> users currently joining
+<div class="live-dot"></div>
+LIVE • <span class="counter-number" id="liveNumber"></span> USERS IN VC
 </div>
 
-<button class="cta-btn" onclick="goTelegram(event)">
+<button class="cta-btn primary" onclick="goTelegram(event)">
 <i class="fab fa-telegram-plane"></i> JOIN NOW
 </button>
 
-<button class="cta-btn" onclick="goTelegram(event)">
+<button class="cta-btn secondary" onclick="goTelegram(event)">
 <i class="fab fa-telegram-plane"></i> VIP CHANNEL ACCESS
 </button>
 
+<p class="footer-text">Official Channel • Secure Access</p>
+
 </div>
 
-<div class="join-popup" id="popup"></div>
-
 </body>
+
 </html>
